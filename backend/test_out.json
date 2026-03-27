@@ -1,0 +1,41 @@
+{
+  "title": "ליאב והאוצר המסתורי",
+  "character_description": "Liab is a slender boy with bright, curious brown eyes and a mop of curly brown hair. He wears a blue t-shirt, green shorts, and sturdy red sneakers.",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "ליאב היה ילד חמוד ונבון,\nעם לב גדול ודמיון המון.\nיום אחד, כששיחק בחצר,\nאבן מנצנצת הוא פתאום מצא וצבר.",
+      "image_prompt": "A curious boy is playing in a sunny backyard, discovering a small, sparkling rock near a flowerbed. children's book illustration, soft watercolor style"
+    },
+    {
+      "page_number": 2,
+      "text": "האבן נראתה לו ממש קסומה,\nובתוכה מפה קטנה נגלתה.\nהוא פתח אותה בעדינות רבה,\nוראה שביל צבעוני מלא תקווה.",
+      "image_prompt": "The boy is sitting on the grass, carefully opening a sparkling rock to reveal a tiny, colorful map inside. children's book illustration, soft watercolor style"
+    },
+    {
+      "page_number": 3,
+      "text": "\"איזה סוד היא בטח מכילה!\"\nחשב ליאב בהתרגשות גדולה.\nהוא החליט מיד לצאת לדרך,\nלמצוא את האוצר וכל ערך.",
+      "image_prompt": "The boy, holding the tiny map, stands at the edge of his garden, looking determinedly towards a path leading into a light forest. children's book illustration, soft watercolor style"
+    },
+    {
+      "page_number": 4,
+      "text": "הלך ליאב בשביל ירוק ורחב,\nולפתע ראה מולו נחל כחול וחייב.\n\"איך אעבור?\" חשב הוא בלב,\nאך לא ויתר על הרפתקה בלבב.",
+      "image_prompt": "The boy stands thoughtfully before a small, gently flowing blue stream that blocks his path in a green forest. children's book illustration, soft watercolor style"
+    },
+    {
+      "page_number": 5,
+      "text": "הוא חיפש סביבו והיה זהיר,\nעד שמצא גזע עץ מוצק ומהיר.\nעליו הוא עבר לצד השני בקלות,\nוהלם בדרכו עם הרבה שמחות.",
+      "image_prompt": "The boy carefully walks across a fallen tree trunk that bridges the small stream, smiling as he reaches the other side. children's book illustration, soft watercolor style"
+    },
+    {
+      "page_number": 6,
+      "text": "השביל הוביל אותו למערה קטנה,\nשם חיכה לו אוצר עם הפתעה נעימה.\nלא היה שם זהב ולא אבנים נוצצות,\nאלא קופסת עץ ישנה מלאה סיפורים וחוויות מרגשות.",
+      "image_prompt": "The boy enters a small, cozy cave opening, discovering an old wooden box filled with sparkling dust and ancient-looking scrolls. children's book illustration, soft watercolor style"
+    },
+    {
+      "page_number": 7,
+      "text": "ליאב הבין שהאוצר האמיתי,\nהוא לא דבר חומרי אלא פנימי.\nהמסע והחברים שפגש בדרך,\nנתנו לו שמחה וגם ערך.\nכי הדברים החשובים בחיים,\nהם לא מה שאוספים אלא מה שמרגישים.",
+      "image_prompt": "The boy sits inside the cave, holding the open wooden box, a warm, thoughtful smile on his face as light streams in. children's book illustration, soft watercolor style"
+    }
+  ]
+}

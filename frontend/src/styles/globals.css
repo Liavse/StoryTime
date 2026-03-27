@@ -1,0 +1,443 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base RTL ─────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #0d0a1e;
+  --color-surface: #1a1535;
+  --color-surface-2: #241d4a;
+  --color-accent: #a78bfa;
+  --color-accent-2: #f59e0b;
+  --color-text: #f3f0ff;
+  --color-text-muted: #a09db8;
+  --color-error: #f87171;
+  --radius-card: 1.5rem;
+  --shadow-magic: 0 0 40px rgba(167, 139, 250, 0.25);
+}
+
+html {
+  direction: rtl;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(167, 139, 250, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 60%);
+  min-height: 100vh;
+  color: var(--color-text);
+  font-family: 'Heebo', 'Arial', sans-serif;
+  direction: rtl;
+}
+
+/* ── App layout ───────────────────────────────────────────────────────────── */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ── Magic input ──────────────────────────────────────────────────────────── */
+.magic-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(167, 139, 250, 0.3);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  direction: rtl;
+  text-align: right;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.magic-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+}
+
+.magic-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ── Magic button ─────────────────────────────────────────────────────────── */
+.magic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  border: none;
+  border-radius: 1rem;
+  color: #fff;
+  font-family: 'Fredoka One', 'Heebo', sans-serif;
+  font-size: 1.125rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.magic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Shimmer sweep on hover */
+.magic-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.magic-button:not(:disabled):hover::after {
+  left: 150%;
+}
+
+/* ── Story Form ───────────────────────────────────────────────────────────── */
+.story-form-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.story-form-card {
+  background: var(--color-surface);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: var(--radius-card);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-magic);
+}
+
+.story-form-title {
+  font-family: 'Fredoka One', 'Heebo', sans-serif;
+  font-size: 2rem;
+  color: var(--color-accent);
+  text-align: center;
+  margin: 0 0 2rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.hero-block {
+  margin-bottom: 0.75rem;
+}
+
+.hero-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  align-items: center;
+}
+
+/* ── Auto-name input state ────────────────────────────────────────────────── */
+.magic-input.auto-name {
+  opacity: 0.45;
+  cursor: not-allowed;
+  font-style: italic;
+}
+
+/* ── Hero meta row (gender + auto-name toggle) ───────────────────────────── */
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ── Auto-name button ─────────────────────────────────────────────────────── */
+.auto-name-btn {
+  background: none;
+  border: 1.5px dashed rgba(245, 158, 11, 0.35);
+  border-radius: 0.5rem;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.auto-name-btn:hover {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-2);
+}
+
+.auto-name-btn.active {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--color-accent-2);
+  border-style: solid;
+  color: var(--color-accent-2);
+  font-weight: 600;
+}
+
+/* ── Gender toggle ────────────────────────────────────────────────────────── */
+.gender-toggle {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.gender-btn {
+  background: rgba(167, 139, 250, 0.06);
+  border: 1.5px solid rgba(167, 139, 250, 0.2);
+  border-radius: 0.5rem;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.gender-btn:hover {
+  background: rgba(167, 139, 250, 0.14);
+  color: var(--color-text);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+.gender-btn.active {
+  background: rgba(167, 139, 250, 0.22);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.remove-hero-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+
+.remove-hero-btn:hover {
+  color: var(--color-error);
+}
+
+.add-hero-btn {
+  background: none;
+  border: 1.5px dashed rgba(167, 139, 250, 0.4);
+  border-radius: 0.5rem;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0.4rem 0.75rem;
+  transition: border-color 0.2s, background 0.2s;
+  margin-top: 0.25rem;
+}
+
+.add-hero-btn:hover {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: var(--color-accent);
+}
+
+.age-slider {
+  width: 100%;
+  direction: ltr; /* range inputs are always LTR */
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.age-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+  direction: ltr;
+}
+
+.age-group-badge {
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+/* ── Theme chips ──────────────────────────────────────────────────────────── */
+.theme-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.theme-chip {
+  background: rgba(167, 139, 250, 0.08);
+  border: 1.5px solid rgba(167, 139, 250, 0.25);
+  border-radius: 2rem;
+  color: var(--color-accent);
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.28rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.theme-chip:hover {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: var(--color-accent);
+}
+
+.theme-chip.active {
+  background: rgba(167, 139, 250, 0.28);
+  border-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── New story button ─────────────────────────────────────────────────────── */
+.new-story-btn {
+  background: none;
+  border: 1.5px solid rgba(167, 139, 250, 0.3);
+  border-radius: 0.75rem;
+  color: var(--color-accent);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.new-story-btn:hover {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: var(--color-accent);
+}
+
+/* ── Error banner ─────────────────────────────────────────────────────────── */
+.error-banner {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  z-index: 100;
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 0.875rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  backdrop-filter: blur(8px);
+}
+
+.error-message {
+  color: var(--color-error);
+  font-size: 0.95rem;
+}
+
+.retry-btn {
+  background: rgba(248, 113, 113, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 0.5rem;
+  color: var(--color-error);
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.retry-btn:hover {
+  background: rgba(248, 113, 113, 0.35);
+}
+
+/* ── Loading screen ───────────────────────────────────────────────────────── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: var(--color-bg);
+  z-index: 50;
+}
+
+.loading-wand {
+  font-size: 4rem;
+  display: block;
+}
+
+.loading-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.loading-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  transition: color 0.3s;
+}
+
+.loading-step.active {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.step-dot {
+  font-size: 0.875rem;
+  width: 1.5rem;
+  text-align: center;
+}
